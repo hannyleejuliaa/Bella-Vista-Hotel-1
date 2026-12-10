@@ -1,0 +1,68 @@
+/* =========================================================
+   Change Information page (account_settings.php)
+   Uses the palette variables from Design.css
+   ========================================================= */
+
+/* Intro text at the top of the page */
+.account .acct-intro { margin: 6px 0 26px; color: var(--muted, #52675A); }
+
+/* The white card containing each form */
+.account-box.acct-card { padding: 30px 34px 32px; border-radius: 28px; }
+.account-box.acct-card h2 { margin: 0 0 4px; font-size: 1.45rem; }
+.acct-sub { margin: 0 0 18px !important; font-size: .93rem; }
+
+/* Form fields */
+/* ---------- Fields ---------- */
+.acct-form { margin: 0; }
+.acct-form label { display: block; margin: 0 0 7px; font-size: .92rem; font-weight: 700; }
+.acct-form label .opt { font-weight: 400; font-size: .82rem; color: var(--muted, #52675A); }
+
+/* Text/password boxes (rounded) */
+.acct-form input[type="text"],
+.acct-form input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    font: inherit;
+    color: var(--forest, #395442);
+    background: #fff;
+    border: 1.5px solid var(--line, #DDD6BF);
+    border-radius: 999px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.acct-form .pw-wrap input { padding-right: 54px; }
+.acct-form input::placeholder { color: #9aa99f; }
+/* Highlight when a box is clicked */
+.acct-form input:focus {
+    border-color: var(--sage, #879B74);
+    box-shadow: 0 0 0 4px rgba(198, 217, 76, .35);
+}
+
+/* Name boxes: three in a row */
+/* name: three boxes in one row on wide screens */
+.acct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.acct-field { min-width: 0; }
+
+/* Password boxes: stacked */
+/* password: stacked, comfortable width */
+.acct-stack { display: grid; gap: 18px; max-width: 460px; }
+.acct-form .field-hint { margin: 8px 6px 0; line-height: 1.45; }
+
+.acct-form .btn { margin-top: 24px; }
+
+/* Success (green) and error (red) messages */
+/* ---------- Messages ---------- */
+.acct-msg { margin: 0 0 18px; padding: 12px 18px; border-radius: 14px; font-weight: 600; line-height: 1.45; }
+.acct-msg.ok  { background: #e3efd2; color: #2c4235; }
+.acct-msg.err { background: #f6dede; color: #8a2d2d; }
+
+.account-links { margin-top: 6px; }
+
+/* Phone screens: single column layout */
+@media (max-width: 720px) {
+    .acct-grid { grid-template-columns: 1fr; gap: 16px; }
+    .account-box.acct-card { padding: 24px 20px 26px; }
+    .acct-stack { max-width: none; }
+    .acct-form .btn { width: 100%; }
+}

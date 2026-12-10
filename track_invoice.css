@@ -1,0 +1,176 @@
+/* =========================================================
+   Track Invoice Status page (track_invoice.php)
+   Uses the palette variables from Design.css
+   ========================================================= */
+
+/* Track Invoice page container (lookup form and result) */
+.tr-page {
+    width: 100%;
+    max-width: 560px;
+    margin: 48px auto 70px;
+    padding: 0 16px;
+}
+.tr-page.is-result { max-width: 780px; }
+
+/* White card holding the form or the result */
+.tr-card {
+    background: var(--card, #FCFAF2);
+    border: 1px solid var(--line, #DDD6BF);
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(57, 84, 66, .10);
+    padding: 38px 40px 36px;
+}
+
+.tr-card h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.4vw, 2.2rem); }
+.tr-lead { margin: 0 0 6px; color: var(--muted, #52675A); }
+
+/* ---------- Lookup form ---------- */
+/* Lookup form fields (invoice number and email) */
+.tr-form label { display: block; margin: 22px 0 8px; font-weight: 700; }
+.tr-form input[type="text"],
+.tr-form input[type="email"] {
+    display: block;
+    width: 100%;
+    padding: 15px 22px;
+    font: inherit;
+    font-size: 1.02rem;
+    color: var(--forest, #395442);
+    background: #fff;
+    border: 1.5px solid var(--line, #DDD6BF);
+    border-radius: 999px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.tr-form input:focus {
+    border-color: var(--sage, #879B74);
+    box-shadow: 0 0 0 4px rgba(198, 217, 76, .35);
+}
+.tr-form input#invoice_no { text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+.tr-form input::placeholder { color: #9aa99f; font-weight: 400; letter-spacing: normal; }
+.tr-hint { margin: 7px 8px 0; font-size: .86rem; color: var(--muted, #52675A); line-height: 1.45; }
+
+.tr-form .btn { width: 100%; margin: 28px 0 0; padding: 15px 26px; }
+
+/* Error message and privacy note */
+.tr-err {
+    margin: 18px 0 0;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: #f6dede;
+    color: #8a2d2d;
+    font-size: .95rem;
+    line-height: 1.5;
+}
+
+.tr-privacy {
+    margin: 22px 0 0;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--mist, #E4EACB);
+    font-size: .88rem;
+    line-height: 1.5;
+    color: var(--muted, #52675A);
+}
+
+/* ---------- Result: top row ---------- */
+/* Result header: title and invoice number */
+.tr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line, #DDD6BF);
+}
+.tr-top h1 { margin-bottom: 12px; }
+.tr-invlabel { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #52675A); margin-bottom: 6px; }
+.tr-invno {
+    display: inline-block;
+    padding: 7px 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    background: var(--mist, #E4EACB);
+    border-radius: 999px;
+}
+
+/* ---------- Result: status banner ---------- */
+/* Status box (colour depends on Pending / Confirmed / Completed / Cancelled) */
+.tr-statusbox {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin: 22px 0 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #f7e9c0;
+}
+.tr-statusbox.s-Confirmed { background: var(--mist, #E4EACB); }
+.tr-statusbox.s-Completed { background: #d9e6f0; }
+.tr-statusbox.s-Cancelled { background: #f6dede; }
+.tr-dot { flex: none; width: 14px; height: 14px; margin-top: 7px; border-radius: 50%; background: #d19a1f; }
+.s-Confirmed .tr-dot { background: #3f8f4f; }
+.s-Completed .tr-dot { background: #4a7ba0; }
+.s-Cancelled .tr-dot { background: #b3261e; }
+.tr-statustitle { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.tr-statusnote { margin: 2px 0 0; line-height: 1.5; }
+
+/* ---------- Result: sections ---------- */
+/* Reservation details: one block per room */
+.tr-section { margin: 26px 0 0; }
+.tr-section h2 { margin: 0 0 12px; font-size: 1.15rem; }
+
+.tr-guest { margin: 0; color: var(--muted, #52675A); }
+.tr-guest strong { color: var(--forest, #395442); }
+
+.tr-room {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 15px 18px;
+    margin-bottom: 10px;
+    background: #fff;
+    border: 1px solid var(--line, #DDD6BF);
+    border-radius: 16px;
+}
+.tr-room-name { margin: 0; font-weight: 700; }
+.tr-room-meta { margin: 2px 0 0; font-size: .9rem; color: var(--muted, #52675A); }
+
+/* Payment summary rows */
+.tr-summary {
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid var(--line, #DDD6BF);
+    border-radius: 16px;
+}
+.tr-row { display: flex; justify-content: space-between; gap: 18px; padding: 7px 0; }
+.tr-row span:first-child { color: var(--muted, #52675A); }
+.tr-row span:last-child { font-weight: 600; white-space: nowrap; }
+.tr-row.total { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line, #DDD6BF); font-size: 1.1rem; }
+.tr-row.total span { color: var(--forest, #395442) !important; font-weight: 700 !important; }
+
+/* ---------- Result: actions ---------- */
+/* Buttons and cancel notes */
+.tr-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.tr-page .btn { margin-top: 0; }
+.tr-page .btn-outline {
+    background: transparent;
+    color: var(--forest, #395442);
+    border-color: var(--forest, #395442);
+}
+.tr-page .btn-outline:hover { background: var(--mist, #E4EACB); border-color: var(--forest, #395442); }
+.tr-page .btn-danger { background: #8a2d2d; border-color: #8a2d2d; color: #fff; }
+.tr-page .btn-danger:hover { background: #6f2323; border-color: #6f2323; }
+
+.tr-cancel-note { margin: 16px 0 0; font-size: .9rem; line-height: 1.5; color: var(--muted, #52675A); }
+
+/* Phone layout */
+@media (max-width: 600px) {
+    .tr-page { margin-top: 30px; }
+    .tr-card { padding: 28px 20px 26px; border-radius: 24px; }
+    .tr-actions .btn { width: 100%; }
+    .tr-top .btn { width: 100%; }
+}

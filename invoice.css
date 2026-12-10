@@ -1,0 +1,113 @@
+/* INVOICE + CANCELLATION PAGES (extras on top of Design.css) */
+
+/* Invoice page layout: invoice on the left, map card on the right */
+.inv-wrap  { width: 100%; max-width: 1280px; margin: 40px auto; padding: 0 16px; box-sizing: border-box; }
+.inv-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
+.inv-side  { position: sticky; top: 16px; }
+
+/* ETA card: map, travel time and buttons */
+.eta-card  { background: var(--card, #fff); border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 18px; }
+.eta-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.eta-card .sub { margin: 0 0 12px; color: var(--muted, #555); font-size: .9rem; }
+#etaMap    { height: 340px; border-radius: 10px; border: 1px solid var(--line, #ddd); z-index: 0; }
+.eta-info  { margin: 14px 0 10px; padding: 12px 14px; background: var(--mist, #eef3dd); border-radius: 10px; font-size: .95rem; }
+.eta-info strong { color: var(--forest, #395442); }
+.eta-info .big { font-size: 1.35rem; display: block; margin-bottom: 2px; }
+.eta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.eta-actions .btn { margin: 0; flex: 1 1 auto; text-align: center; }
+.eta-checkin { margin: 12px 0 0; font-size: .85rem; color: var(--muted, #555); }
+/* The invoice sheet (the printable paper) */
+.inv-sheet {
+    background: #fff; color: #111; padding: 40px 48px;
+    border: 1px solid var(--line, #ddd); border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.45;
+}
+.inv-sheet h1 { text-align: center; font-size: 20px; margin: 0 0 22px; color: #111; }
+/* Hotel details at the top of the invoice */
+.inv-head { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.inv-head p { margin: 4px 0; color: #111; }
+.inv-head .right { text-align: left; min-width: 250px; }
+
+/* Invoice tables (guest, stay, charges, tax) */
+.inv-sheet table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+.inv-sheet th, .inv-sheet td { border: 1px solid #333; padding: 5px 9px; text-align: left; vertical-align: top; color: #111; }
+.inv-sheet th { text-align: center; background: #f4f4f4; }
+.inv-sheet td.amt { text-align: right; white-space: nowrap; }
+.inv-sheet th.amt { text-align: center; }
+.inv-sheet td.lbl { width: 45%; }
+
+/* Totals block */
+.inv-total { text-align: right; margin: -6px 0 16px; }
+.inv-total p { margin: 3px 0; color: #111; }
+.inv-sheet p { color: #111; margin: 6px 0; }
+.inv-sheet ol { margin: 6px 0 14px; padding-left: 20px; color: #111; }
+.inv-sheet ol li { margin-bottom: 3px; }
+.inv-note { margin-top: 18px; }
+.inv-sheet .badge { padding: 2px 12px; font-size: 12px; font-weight: 700; border-radius: 999px; }
+
+/* Buttons under the invoice */
+.inv-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; margin: 28px 0 20px; }
+.inv-actions .btn { margin: 0; min-width: 180px; padding: 13px 28px; }
+
+/* Tablet and phone layouts */
+@media (max-width: 980px) {
+    .inv-layout { grid-template-columns: 1fr; }
+    .inv-side   { position: static; }
+}
+
+@media (max-width: 640px) {
+    .inv-sheet { padding: 22px 16px; }
+    .inv-head  { flex-direction: column; gap: 4px; }
+    .inv-head .right { min-width: 0; }
+}
+
+/* Print layout: hides everything except the invoice */
+@media print {
+    @page { size: A4 portrait; margin: 8mm 10mm; }
+
+    /* Hide everything that is not the invoice (the membership banner is
+       position:fixed, so without this it prints on top of the invoice header) */
+    .member-banner, .member-dialog, .navbar, .inv-actions, .inv-side,
+    #musicButton, .music-toggle, #chatToggle, #chatWindow { display: none !important; }
+
+    html, body { background: #fff !important; height: auto !important; }
+    /* membership_banner.php adds padding-top to the body for the banner; remove it */
+    body { padding: 0 !important; margin: 0 !important; }
+
+    .inv-wrap  { margin: 0; max-width: none; padding: 0; }
+    .inv-layout { display: block; }
+    .inv-sheet {
+        border: 0; border-radius: 0; padding: 0;
+        font-size: 11px; line-height: 1.3;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .inv-sheet h1 { font-size: 17px; margin: 0 0 8px; }
+    .inv-head { margin-bottom: 8px; gap: 16px; }
+    .inv-head p { margin: 1px 0; }
+    .inv-head .right { min-width: 220px; }
+
+    .inv-sheet table { margin-bottom: 7px; page-break-inside: avoid; break-inside: avoid; }
+    .inv-sheet th, .inv-sheet td { padding: 2px 8px; }
+    .inv-total { margin: -2px 0 6px; }
+    .inv-total p { margin: 1px 0; }
+    .inv-sheet p { margin: 3px 0; }
+    .inv-sheet ol { margin: 3px 0 6px; padding-left: 18px; }
+    .inv-sheet ol li { margin-bottom: 1px; }
+    .inv-note { margin-top: 6px; }
+}
+
+/* ---- cancellation page ---- */
+/* Cancel pages and cancel popup styles (messages and buttons) */
+.cx-wrap { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cx-actions form { margin: 0; }
+.btn-danger { background-color: #8a2d2d; border-color: #8a2d2d; color: #fff; }
+.btn-danger:hover { background-color: #6f2323; border-color: #6f2323; }
+.cx-note { background: var(--mist, #eef3dd); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: .95rem; }
+.cx-error { background: #f6dede; color: #8a2d2d; border-radius: 12px; padding: 12px 16px; }
+.cx-ok { background: var(--pistachio, #C9D8A5); border-radius: 12px; padding: 12px 16px; }
+
+/* cancel notice under the invoice buttons */
+/* Small notes under the invoice buttons */
+.inv-cancel-note { font-size: .9rem; margin: 8px 0 0; }
+.inv-actions .btn[disabled] { opacity: .5; cursor: not-allowed; }

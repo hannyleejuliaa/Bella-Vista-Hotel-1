@@ -1,0 +1,116 @@
+/* ROOMS PAGE: your original room-card styles, now with details on the left and the photo on the right */
+
+/* Make the container as wide as the navbar */
+/* Container holding all room cards */
+.gallery-container {
+    max-width: 1100px !important;
+    width: 96% !important;
+    margin: 0 auto;
+    display: flex !important;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Wider cards with less side padding: two columns (details | photo) */
+/* Each room card: details column + photo column */
+.room-card {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* Room name: same scale as the other section headings */
+/* Room name heading */
+.room-body h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+/* Photo on the right fills the full height of the card */
+/* Room photo */
+.gallery-item.room-card > img {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    object-fit: cover;
+}
+
+/* Price per night */
+.room-price {
+    margin: 4px 0 12px;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+/* Guest capacity badge */
+.room-capacity {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 30px;
+    background: #eef6f0;
+    color: #2d6a4f;
+    margin-bottom: 8px;
+}
+
+/* Room description text */
+.room-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 15px;
+}
+
+/* Two columns of lists (inclusions / features) */
+.room-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.room-lists h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.room-lists ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Tablet screens: stack details and photo in one column, photo on top */
+@media (max-width: 900px) {
+    .room-card {
+        grid-template-columns: 1fr;
+    }
+    .gallery-item.room-card > img {
+        order: -1;
+        min-height: 260px;
+        height: 260px;
+    }
+}
+
+/* Phone screens: lists stack in one column */
+@media (max-width: 600px) {
+    .room-lists {
+        grid-template-columns: 1fr;
+    }
+}
+/* Small italic note under the room details */
+.room-note {
+    margin: 4px 0 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.85;
+}
